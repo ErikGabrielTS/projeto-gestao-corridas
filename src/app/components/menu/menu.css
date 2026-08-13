@@ -1,0 +1,24 @@
+.menu {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--color-primary);
+  padding: var(--padding-l) var(--padding-m);
+}
+
+.menu__title {
+  font-family: var(--font-title);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-b);
+}
+
+.menu__list {
+  display: flex;
+  gap: var(--gap-s);
+}
+
+.menu__link {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-m);
+  text-decoration: none;
+  color: var(--text-secondary);
+}
