@@ -1,1 +1,58 @@
-<p>form-corrida works!</p>
+<form ngNativeValidate (submit)="onSubmit()">
+  <div class="form-group">
+    <label for="descricao">Descrição da Corrida</label>
+    <textarea id="descricao" name="descricao" [(ngModel)]="formData.descricao" required></textarea>
+  </div>
+
+  <app-input-text
+    id="data"
+    type="date"
+    label="Data"
+    class="form-group"
+    required="true"
+    [(value)]="formData.data"
+  >
+  </app-input-text>
+
+  <fieldset class="form-group">
+    <legend>Distância da corrida</legend>
+
+    <div>
+      <input
+        type="radio"
+        id="distancia-5"
+        name="distancia"
+        value="5"
+        [(ngModel)]="formData.distancia"
+        required
+      />
+      <label for="distancia-5">5 km</label>
+    </div>
+
+    <div>
+      <input
+        type="radio"
+        id="distancia-10"
+        name="distancia"
+        value="10"
+        [(ngModel)]="formData.distancia"
+      />
+      <label for="distancia-10">10 km</label>
+    </div>
+
+    <div>
+      <input
+        type="radio"
+        id="distancia-25"
+        name="distancia"
+        value="25"
+        [(ngModel)]="formData.distancia"
+      />
+      <label for="distancia-25">25 km</label>
+    </div>
+  </fieldset>
+
+  <div>
+    <button type="submit">Cadastrar Corrida</button>
+  </div>
+</form>

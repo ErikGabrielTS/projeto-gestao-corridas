@@ -27,8 +27,7 @@ export class FormAtleta {
   constructor(private atletaService: AtletaService) {}
 
   onSubmit() {
-    this.atletaService.createAtletas(this.formData);
-    console.table(this.atletaService.atletas());
+    this.atletaService.createAtleta(this.formData);
     this.resetForm();
   }
 

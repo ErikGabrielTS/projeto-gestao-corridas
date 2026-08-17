@@ -19,7 +19,7 @@ export class AtletaService {
     });
   }
 
-  createAtletas(newAtleta: Atleta) {
+  createAtleta(newAtleta: Atleta) {
     this.http.post<Atleta>(`${this.API}/atleta`, newAtleta).subscribe({
       next: (data) => this.atletas.update((prevAtletas) => [...prevAtletas, data]),
       error: (error) => console.error('Error ao cadastrar atleta:', error),
