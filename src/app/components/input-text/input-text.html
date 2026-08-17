@@ -1,0 +1,12 @@
+<div class="form-group">
+  <label for="{{ id() }}">{{ label() }}</label>
+  <input
+    type="{{ type() }}"
+    id="{{ id() }}"
+    name="{{ id() }}"
+    placeholder="{{ placeholder() }}"
+    [(ngModel)]="value"
+    [ngModelOptions]="{ standalone: true }"
+    required="{{ required() }}"
+  />
+</div>

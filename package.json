@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:projeto-gestao-corridas": "node dist/projeto-gestao-corridas/server/server.mjs"
+    "serve:ssr:projeto-gestao-corridas": "node dist/projeto-gestao-corridas/server/server.mjs",
+    "db": "json-server db.json"
   },
   "private": true,
   "packageManager": "npm@11.6.2",
