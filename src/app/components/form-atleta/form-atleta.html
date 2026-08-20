@@ -95,6 +95,12 @@
   </div>
 
   <div>
-    <button type="submit">Cadastrar Atleta</button>
+    <button type="submit">
+      @if (isEdit) {
+        Editar Atleta
+      } @else {
+        Cadastrar Atleta
+      }
+    </button>
   </div>
 </form>

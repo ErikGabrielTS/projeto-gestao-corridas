@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { InputText } from '../input-text/input-text';
 import { Atleta } from '../../types/Atleta';
 import { FormsModule } from '@angular/forms';
 import { AtletaService } from '../../services/atleta-service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-form-atleta',
@@ -11,6 +12,11 @@ import { AtletaService } from '../../services/atleta-service';
   styleUrl: './form-atleta.css',
 })
 export class FormAtleta {
+  private route = inject(ActivatedRoute);
+  private atletaService = inject(AtletaService);
+  private cdr = inject(ChangeDetectorRef);
+
+  isEdit: boolean = false;
   formData: Atleta = {
     id: '',
     nome: '',
@@ -24,10 +30,32 @@ export class FormAtleta {
     uf: '',
   };
 
-  constructor(private atletaService: AtletaService) {}
+  ngOnInit() {
+    const idAtleta = this.route.snapshot.paramMap.get('id');
+
+    if (idAtleta) {
+      this.isEdit = true;
+
+      this.atletaService.getAtletaById(idAtleta).subscribe({
+        next: (data) => {
+          this.formData = { ...data };
+          this.cdr.detectChanges();
+        },
+        error: (error) => {
+          console.error('Erro ao buscar atleta:', error);
+        },
+      });
+    }
+  }
 
   onSubmit() {
-    this.atletaService.createAtleta(this.formData);
+    if (this.isEdit) {
+      this.atletaService.updateAtleta(this.formData);
+    } else {
+      this.atletaService.createAtleta(this.formData);
+    }
+
+    this.isEdit = false;
     this.resetForm();
   }
 

@@ -19,10 +19,28 @@ export class CorridaService {
     });
   }
 
+  getCorridaById(idCorrida: string) {
+    return this.http.get<Corrida>(`${this.API}/corrida/${idCorrida}`);
+  }
+
   createCorrida(newCorrida: Corrida) {
     this.http.post<Corrida>(`${this.API}/corrida`, newCorrida).subscribe({
       next: (data) => this.corridas.update((prevCorridas) => [...prevCorridas, data]),
       error: (error) => console.error('Error ao cadastrar corrida:', error),
+    });
+  }
+
+  updateCorrida(corrida: Corrida) {
+    this.http.put(`${this.API}/corrida/${corrida.id}`, corrida).subscribe({
+      next: () => this.getCorridas(),
+      error: (error) => console.error('Erro ao atualizar corrida:', error),
+    });
+  }
+
+  deleteCorrida(idCorrida: string) {
+    this.http.delete(`${this.API}/corrida/${idCorrida}`).subscribe({
+      next: () => this.getCorridas(),
+      error: (error) => console.error('Erro ao deletar corrida:', error),
     });
   }
 }

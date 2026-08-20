@@ -53,6 +53,12 @@
   </fieldset>
 
   <div>
-    <button type="submit">Cadastrar Corrida</button>
+    <button type="submit">
+      @if (isEdit) {
+        Editar Corrida
+      } @else {
+        Cadastrar Corrida
+      }
+    </button>
   </div>
 </form>

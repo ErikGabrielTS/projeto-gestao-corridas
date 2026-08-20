@@ -19,10 +19,28 @@ export class AtletaService {
     });
   }
 
+  getAtletaById(idAtleta: string) {
+    return this.http.get<Atleta>(`${this.API}/atleta/${idAtleta}`);
+  }
+
   createAtleta(newAtleta: Atleta) {
     this.http.post<Atleta>(`${this.API}/atleta`, newAtleta).subscribe({
-      next: (data) => this.atletas.update((prevAtletas) => [...prevAtletas, data]),
-      error: (error) => console.error('Error ao cadastrar atleta:', error),
+      next: (data) => this.getAtletas(),
+      error: (error) => console.error('Erro ao cadastrar atleta:', error),
+    });
+  }
+
+  updateAtleta(atleta: Atleta) {
+    this.http.put(`${this.API}/atleta/${atleta.id}`, atleta).subscribe({
+      next: () => this.getAtletas(),
+      error: (error) => console.error('Erro ao atualizar atleta:', error),
+    });
+  }
+
+  deleteAtleta(idAtleta: string) {
+    this.http.delete(`${this.API}/atleta/${idAtleta}`).subscribe({
+      next: () => this.getAtletas(),
+      error: (error) => console.error('Erro ao deletar atleta:', error),
     });
   }
 }
