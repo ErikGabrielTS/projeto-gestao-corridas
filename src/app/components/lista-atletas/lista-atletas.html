@@ -4,6 +4,7 @@
       <th>Nome</th>
       <th>CPF</th>
       <th>Sexo</th>
+      <th>Idade</th>
       <th>Cidade</th>
       <th>Ações</th>
     </thead>
@@ -13,6 +14,7 @@
           <td>{{ atleta.nome }}</td>
           <td>{{ atleta.cpf }}</td>
           <td>{{ atleta.sexo }}</td>
+          <td>{{ atleta.dataNascimento | idade }}</td>
           <td>{{ atleta.cidade }}/{{ atleta.uf }}</td>
           <td class="actions">
             <div class="action" (click)="updateAtleta(atleta.id)">

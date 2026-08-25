@@ -4,6 +4,8 @@ import { FormAtleta } from './components/form-atleta/form-atleta';
 import { FormCorrida } from './components/form-corrida/form-corrida';
 import { ListaAtletas } from './components/lista-atletas/lista-atletas';
 import { ListaCorridas } from './components/lista-corridas/lista-corridas';
+import { FormInscricao } from './components/form-inscricao/form-inscricao';
+import { InscricaoCorridas } from './components/inscricao-corridas/inscricao-corridas';
 
 export const routes: Routes = [
   {
@@ -28,7 +30,7 @@ export const routes: Routes = [
     component: ListaAtletas,
   },
   {
-    path: 'cadastro-atleta/:id',
+    path: 'edita-atleta/:id',
     component: FormAtleta,
   },
   {
@@ -36,7 +38,16 @@ export const routes: Routes = [
     component: ListaCorridas,
   },
   {
-    path: 'cadastro-corrida/:id',
+    path: 'edita-corrida/:id',
     component: FormCorrida,
+  },
+  {
+    path: 'inscricao',
+    component: InscricaoCorridas,
+  },
+
+  {
+    path: 'inscricao/:id',
+    component: FormInscricao,
   },
 ];

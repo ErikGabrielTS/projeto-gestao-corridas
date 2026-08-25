@@ -29,6 +29,15 @@
         <option value="F">Feminino</option>
       </select>
     </div>
+
+    <app-input-text
+      id="dataNascimento"
+      type="date"
+      label="Data de Nascimento"
+      [(value)]="formData.dataNascimento"
+      class="form-group"
+      required="true"
+    ></app-input-text>
   </div>
 
   <div class="form-row">

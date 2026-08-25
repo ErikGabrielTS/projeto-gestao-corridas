@@ -1,0 +1,24 @@
+.container-title {
+  display: flex;
+  justify-content: center;
+  margin: auto 0;
+  align-items: center;
+  height: 100vh;
+  font-size: var(--font-size-xl);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+  font-weight: var(--font-weight-b);
+}
+
+.title strong {
+  border: 2px solid var(--color-secondary);
+  padding: var(--padding-xs);
+  color: var(--color-primary);
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-b);
+  background-color: var(--color-tertiary);
+}

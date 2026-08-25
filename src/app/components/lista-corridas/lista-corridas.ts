@@ -27,6 +27,6 @@ export class ListaCorridas {
   updateCorrida(idCorrida: string | undefined) {
     if (!idCorrida) return;
 
-    this.router.navigate(['/cadastro-corrida', idCorrida]);
+    this.router.navigate(['/edita-corrida', idCorrida]);
   }
 }

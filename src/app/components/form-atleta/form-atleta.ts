@@ -20,6 +20,7 @@ export class FormAtleta {
   formData: Atleta = {
     id: '',
     nome: '',
+    dataNascimento: '',
     cpf: '',
     sexo: '',
     cep: '',
@@ -63,6 +64,7 @@ export class FormAtleta {
     this.formData = {
       id: '',
       nome: '',
+      dataNascimento: '',
       cpf: '',
       sexo: '',
       cep: '',

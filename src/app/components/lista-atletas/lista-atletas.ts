@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { AtletaService } from '../../services/atleta-service';
 import { Router } from '@angular/router';
+import { IdadePipe } from '../../pipes/idade-pipe';
 
 @Component({
   selector: 'app-lista-atletas',
-  imports: [],
+  imports: [IdadePipe],
   templateUrl: './lista-atletas.html',
   styleUrl: './lista-atletas.css',
 })
@@ -27,6 +28,6 @@ export class ListaAtletas {
   updateAtleta(idAtleta: string | undefined) {
     if (!idAtleta) return;
 
-    this.router.navigate(['/cadastro-atleta', idAtleta]);
+    this.router.navigate(['/edita-atleta', idAtleta]);
   }
 }

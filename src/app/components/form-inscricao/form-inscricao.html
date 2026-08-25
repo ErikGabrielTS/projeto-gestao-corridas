@@ -1,0 +1,29 @@
+<form ngNativeValidate (ngSubmit)="onSubmit()">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="atleta">Atleta</label>
+
+      <select id="atleta" name="atleta" [(ngModel)]="formData.atleta" required>
+        <option [value]="null" selected disabled>Selecione o atleta</option>
+        @for (atleta of atletas(); track atleta.id) {
+          <option [value]="atleta">{{ atleta.nome }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="corrida">Corrida</label>
+
+      <select id="corrida" name="corrida" [(ngModel)]="formData.corrida" required>
+        <option [value]="null" selected disabled>Selecione a corrida</option>
+        @for (corrida of corridas(); track corrida.id) {
+          <option [value]="corrida">{{ corrida.descricao }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <button type="submit">Finalizar e Ir para Pagamento</button>
+  </div>
+</form>
