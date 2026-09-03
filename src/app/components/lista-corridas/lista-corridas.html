@@ -3,7 +3,6 @@
     <thead>
       <th>Descrição</th>
       <th>Data</th>
-      <th>Distância</th>
       <th>Ações</th>
     </thead>
     <tbody>
@@ -11,7 +10,6 @@
         <tr>
           <td>{{ corrida.descricao }}</td>
           <td>{{ corrida.data }}</td>
-          <td>{{ corrida.distancia }} km</td>
           <td class="actions">
             <div class="action" (click)="updateCorrida(corrida.id)">
               <img src="/icons/edit.png" alt="Editar" />

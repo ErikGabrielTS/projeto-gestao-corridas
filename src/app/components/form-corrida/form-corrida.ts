@@ -21,7 +21,9 @@ export class FormCorrida {
     id: '',
     descricao: '',
     data: '',
-    distancia: '',
+    distancia5km: false,
+    distancia10km: false,
+    distancia25km: false,
   };
 
   ngOnInit() {
@@ -58,7 +60,9 @@ export class FormCorrida {
       id: '',
       descricao: '',
       data: '',
-      distancia: '',
+      distancia5km: false,
+      distancia10km: false,
+      distancia25km: false,
     };
   }
 }

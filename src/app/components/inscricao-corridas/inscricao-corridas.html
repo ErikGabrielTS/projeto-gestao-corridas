@@ -18,7 +18,6 @@
       <tr>
         <td>{{ corrida.descricao }}</td>
         <td>{{ corrida.data | date: 'dd/MM/yyyy' }}</td>
-        <td>{{ corrida.distancia }} km</td>
         <td>
           <div (click)="onSubscribe(corrida.id)"><span>Inscrever-se</span></div>
         </td>
