@@ -1,17 +1,20 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
 import { AtletaService } from './atleta-service';
+import { provideHttpClient } from '@angular/common/http';
+import { Atleta } from '../types/Atleta';
 
 describe('AtletaService', () => {
-  let service: AtletaService;
+  let atletaService: AtletaService;
   let httpMock: HttpTestingController;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-    });
-    service = TestBed.inject(AtletaService);
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      providers: [AtletaService, provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+
+    atletaService = TestBed.inject(AtletaService);
     httpMock = TestBed.inject(HttpTestingController);
   });
 
@@ -19,31 +22,137 @@ describe('AtletaService', () => {
     httpMock.verify();
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('deveria retornar uma lista de atletas', () => {
+    const atletasMock: Atleta[] = [
+      {
+        id: '1',
+        nome: 'Rute',
+        dataNascimento: '1980-02-12',
+        cpf: '78945612300',
+        sexo: 'F',
+        cep: '49001456',
+        logradouro: 'Rua Capela',
+        numero: '200',
+        bairro: 'Centro',
+        cidade: 'Aracaju',
+        uf: 'SE',
+      },
+      {
+        id: '2',
+        nome: 'Maria',
+        dataNascimento: '1980-02-12',
+        cpf: '78945612300',
+        sexo: 'F',
+        cep: '49001456',
+        logradouro: 'Rua Capela',
+        numero: '200',
+        bairro: 'Centro',
+        cidade: 'Aracaju',
+        uf: 'SE',
+      },
+    ];
+
+    atletaService.getAtletas().subscribe((atletas) => {
+      expect(atletas.length).toBe(2);
+      expect(atletas).toEqual(atletasMock);
+    });
+
+    const req = httpMock.expectOne('http://localhost:3000/atleta');
+    expect(req.request.method).toBe('GET');
+    req.flush(atletasMock);
   });
 
-  it('should post a new athlete to the API on port 3001', () => {
-    const atleta = {
-      nome: 'João da Silva',
-      cpf: '123.456.789-09',
-      sexo: 'M' as const,
-      cep: '12345-678',
-      logradouro: 'Rua A',
-      numero: '10',
+  it('deveria retornar um atleta pelo ID', () => {
+    const atletaMock: Atleta = {
+      id: '1',
+      nome: 'Rute',
+      dataNascimento: '1980-02-12',
+      cpf: '78945612300',
+      sexo: 'F',
+      cep: '49001456',
+      logradouro: 'Rua Capela',
+      numero: '200',
       bairro: 'Centro',
-      cidade: 'São Paulo',
-      uf: 'SP',
+      cidade: 'Aracaju',
+      uf: 'SE',
     };
 
-    service.createAtletas(atleta);
+    atletaService.getAtletaById('1').subscribe((atleta) => {
+      expect(atleta).toEqual(atletaMock);
+    });
 
-    const req = httpMock.expectOne('http://localhost:3001/atleta');
+    const req = httpMock.expectOne('http://localhost:3000/atleta/1');
+
+    expect(req.request.method).toBe('GET');
+
+    req.flush(atletaMock);
+  });
+
+  it('deveria criar um atleta', () => {
+    const novoAtleta: Atleta = {
+      id: '3',
+      nome: 'João',
+      dataNascimento: '1990-05-10',
+      cpf: '12345678900',
+      sexo: 'M',
+      cep: '49001456',
+      logradouro: 'Rua Capela',
+      numero: '100',
+      bairro: 'Centro',
+      cidade: 'Aracaju',
+      uf: 'SE',
+    };
+
+    atletaService.createAtleta(novoAtleta).subscribe((atleta) => {
+      expect(atleta).toEqual(novoAtleta);
+    });
+
+    const req = httpMock.expectOne('http://localhost:3000/atleta');
+
     expect(req.request.method).toBe('POST');
+
+    expect(req.request.body).toEqual(novoAtleta);
+
+    req.flush(novoAtleta);
+  });
+
+  it('deveria atualizar um atleta', () => {
+    const atleta: Atleta = {
+      id: '1',
+      nome: 'Rute Atualizada',
+      dataNascimento: '1980-02-12',
+      cpf: '78945612300',
+      sexo: 'F',
+      cep: '49001456',
+      logradouro: 'Rua Capela',
+      numero: '200',
+      bairro: 'Centro',
+      cidade: 'Aracaju',
+      uf: 'SE',
+    };
+
+    atletaService.updateAtleta(atleta).subscribe((atletaAtualizado) => {
+      expect(atletaAtualizado).toEqual(atleta);
+    });
+
+    const req = httpMock.expectOne('http://localhost:3000/atleta/1');
+
+    expect(req.request.method).toBe('PUT');
+
     expect(req.request.body).toEqual(atleta);
 
-    req.flush({ ...atleta, id: '1' });
-    expect(service.atletas().length).toBe(1);
-    expect(service.atletas()[0].id).toBe('1');
+    req.flush(atleta);
+  });
+
+  it('deveria deletar um atleta', () => {
+    atletaService.deleteAtleta('1').subscribe((resposta) => {
+      expect(resposta).toBeNull();
+    });
+
+    const req = httpMock.expectOne('http://localhost:3000/atleta/1');
+
+    expect(req.request.method).toBe('DELETE');
+
+    req.flush(null);
   });
 });

@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { Atleta } from '../types/Atleta';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -12,35 +13,23 @@ export class AtletaService {
 
   constructor(private http: HttpClient) {}
 
-  getAtletas() {
-    this.http.get<Atleta[]>(`${this.API}/atleta`).subscribe({
-      next: (data) => this.atletas.set(data),
-      error: (error) => console.error('Erro ao buscar atletas:', error),
-    });
+  getAtletas(): Observable<Atleta[]> {
+    return this.http.get<Atleta[]>(`${this.API}/atleta`);
   }
 
-  getAtletaById(idAtleta: string) {
+  getAtletaById(idAtleta: string): Observable<Atleta> {
     return this.http.get<Atleta>(`${this.API}/atleta/${idAtleta}`);
   }
 
-  createAtleta(newAtleta: Atleta) {
-    this.http.post<Atleta>(`${this.API}/atleta`, newAtleta).subscribe({
-      next: (data) => this.getAtletas(),
-      error: (error) => console.error('Erro ao cadastrar atleta:', error),
-    });
+  createAtleta(newAtleta: Atleta): Observable<Atleta> {
+    return this.http.post<Atleta>(`${this.API}/atleta`, newAtleta);
   }
 
-  updateAtleta(atleta: Atleta) {
-    this.http.put(`${this.API}/atleta/${atleta.id}`, atleta).subscribe({
-      next: () => this.getAtletas(),
-      error: (error) => console.error('Erro ao atualizar atleta:', error),
-    });
+  updateAtleta(atleta: Atleta): Observable<Atleta> {
+    return this.http.put<Atleta>(`${this.API}/atleta/${atleta.id}`, atleta);
   }
 
-  deleteAtleta(idAtleta: string) {
-    this.http.delete(`${this.API}/atleta/${idAtleta}`).subscribe({
-      next: () => this.getAtletas(),
-      error: (error) => console.error('Erro ao deletar atleta:', error),
-    });
+  deleteAtleta(idAtleta: string): Observable<void> {
+    return this.http.delete<void>(`${this.API}/atleta/${idAtleta}`);
   }
 }
