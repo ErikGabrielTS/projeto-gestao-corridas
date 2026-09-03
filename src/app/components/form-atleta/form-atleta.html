@@ -1,4 +1,4 @@
-<form ngNativeValidate (ngSubmit)="onSubmit()">
+<form #form="ngForm" ngNativeValidate (ngSubmit)="onSubmit(form)">
   <app-input-text
     id="nome"
     type="text"
@@ -6,7 +6,7 @@
     placeholder="Digite o nome completo"
     [(value)]="formData.nome"
     class="form-group"
-    required="true"
+    [required]="true"
   ></app-input-text>
 
   <div class="form-row">
@@ -17,15 +17,17 @@
       placeholder="000.000.000-00"
       [(value)]="formData.cpf"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
 
     <div class="form-group">
       <label for="sexo">Sexo</label>
 
       <select id="sexo" name="sexo" [(ngModel)]="formData.sexo" required>
-        <option value="" selected disabled>Selecione</option>
+        <option value="" disabled>Selecione</option>
+
         <option value="M">Masculino</option>
+
         <option value="F">Feminino</option>
       </select>
     </div>
@@ -36,7 +38,7 @@
       label="Data de Nascimento"
       [(value)]="formData.dataNascimento"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
   </div>
 
@@ -48,7 +50,7 @@
       placeholder="00000-000"
       [(value)]="formData.cep"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
 
     <app-input-text
@@ -58,7 +60,7 @@
       placeholder="Digite o logradouro"
       [(value)]="formData.logradouro"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
 
     <app-input-text
@@ -79,7 +81,7 @@
       placeholder="Digite o bairro"
       [(value)]="formData.bairro"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
 
     <app-input-text
@@ -89,7 +91,7 @@
       placeholder="Digite a cidade"
       [(value)]="formData.cidade"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
 
     <app-input-text
@@ -99,7 +101,7 @@
       placeholder="Digite a UF"
       [(value)]="formData.uf"
       class="form-group"
-      required="true"
+      [required]="true"
     ></app-input-text>
   </div>
 

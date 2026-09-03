@@ -1,6 +1,7 @@
-<form ngNativeValidate (submit)="onSubmit()">
+<form #form="ngForm" ngNativeValidate (ngSubmit)="onSubmit(form)">
   <div class="form-group">
     <label for="descricao">Descrição da Corrida</label>
+
     <textarea id="descricao" name="descricao" [(ngModel)]="formData.descricao" required></textarea>
   </div>
 
@@ -9,13 +10,50 @@
     type="date"
     label="Data"
     class="form-group"
-    required="true"
+    [required]="true"
     [(value)]="formData.data"
   >
   </app-input-text>
 
   <fieldset class="form-group">
-    <legend>Distância da corrida</legend>
+    <legend>Distâncias Disponíveis</legend>
+
+    <div class="form-group">
+      <input
+        id="distancia5km"
+        type="checkbox"
+        name="distancia5km"
+        [(ngModel)]="formData.distancia5km"
+      />
+
+      <label for="distancia5km"> 5 km </label>
+    </div>
+
+    <div class="form-group">
+      <input
+        id="distancia10km"
+        type="checkbox"
+        name="distancia10km"
+        [(ngModel)]="formData.distancia10km"
+      />
+
+      <label for="distancia10km"> 10 km </label>
+    </div>
+
+    <div class="form-group">
+      <input
+        id="distancia25km"
+        type="checkbox"
+        name="distancia25km"
+        [(ngModel)]="formData.distancia25km"
+      />
+
+      <label for="distancia25km"> 25 km </label>
+    </div>
+
+    @if (errorDistance) {
+      <span class="error"> Selecione pelo menos uma distância. </span>
+    }
   </fieldset>
 
   <div>

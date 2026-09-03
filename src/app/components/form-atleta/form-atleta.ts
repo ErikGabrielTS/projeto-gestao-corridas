@@ -1,9 +1,10 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
+
 import { InputText } from '../input-text/input-text';
 import { Atleta } from '../../types/Atleta';
-import { FormsModule } from '@angular/forms';
 import { AtletaService } from '../../services/atleta-service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-form-atleta',
@@ -14,9 +15,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class FormAtleta {
   private route = inject(ActivatedRoute);
   private atletaService = inject(AtletaService);
-  private cdr = inject(ChangeDetectorRef);
 
   isEdit: boolean = false;
+
   formData: Atleta = {
     id: '',
     nome: '',
@@ -40,7 +41,6 @@ export class FormAtleta {
       this.atletaService.getAtletaById(idAtleta).subscribe({
         next: (data) => {
           this.formData = { ...data };
-          this.cdr.detectChanges();
         },
         error: (error) => {
           console.error('Erro ao buscar atleta:', error);
@@ -49,18 +49,30 @@ export class FormAtleta {
     }
   }
 
-  onSubmit() {
+  onSubmit(form: NgForm) {
     if (this.isEdit) {
-      this.atletaService.updateAtleta(this.formData);
+      this.atletaService.updateAtleta(this.formData).subscribe({
+        next: () => {
+          this.isEdit = false;
+          this.resetForm(form);
+        },
+        error: (error) => {
+          console.error('Erro ao atualizar atleta:', error);
+        },
+      });
     } else {
-      this.atletaService.createAtleta(this.formData);
+      this.atletaService.createAtleta(this.formData).subscribe({
+        next: () => {
+          this.resetForm(form);
+        },
+        error: (error) => {
+          console.error('Erro ao cadastrar atleta:', error);
+        },
+      });
     }
-
-    this.isEdit = false;
-    this.resetForm();
   }
 
-  resetForm() {
+  resetForm(form: NgForm) {
     this.formData = {
       id: '',
       nome: '',
@@ -74,5 +86,7 @@ export class FormAtleta {
       cidade: '',
       uf: '',
     };
+
+    form.resetForm(this.formData);
   }
 }
