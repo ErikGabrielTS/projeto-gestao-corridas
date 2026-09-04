@@ -1,12 +1,14 @@
 <section>
   <table>
     <thead>
-      <th>Nome</th>
-      <th>CPF</th>
-      <th>Sexo</th>
-      <th>Idade</th>
-      <th>Cidade</th>
-      <th>Ações</th>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Sexo</th>
+        <th>Idade</th>
+        <th>Cidade</th>
+        <th>Ações</th>
+      </tr>
     </thead>
     <tbody>
       @for (atleta of atletas(); track atleta.id) {
@@ -28,7 +30,7 @@
         </tr>
       } @empty {
         <tr>
-          <td>Nenhum atleta encontrado.</td>
+          <td colspan="6">Nenhum atleta encontrado.</td>
         </tr>
       }
     </tbody>

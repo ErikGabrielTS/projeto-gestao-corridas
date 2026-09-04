@@ -1,8 +1,13 @@
-<form #form="ngForm" ngNativeValidate (ngSubmit)="onSubmit(form)">
+<form ngNativeValidate (ngSubmit)="onSubmit()">
   <div class="form-group">
     <label for="descricao">Descrição da Corrida</label>
 
-    <textarea id="descricao" name="descricao" [(ngModel)]="formData.descricao" required></textarea>
+    <textarea
+      id="descricao"
+      name="descricao"
+      [(ngModel)]="formData().descricao"
+      required
+    ></textarea>
   </div>
 
   <app-input-text
@@ -11,7 +16,7 @@
     label="Data"
     class="form-group"
     [required]="true"
-    [(value)]="formData.data"
+    [(value)]="formData().data"
   >
   </app-input-text>
 
@@ -23,7 +28,7 @@
         id="distancia5km"
         type="checkbox"
         name="distancia5km"
-        [(ngModel)]="formData.distancia5km"
+        [(ngModel)]="formData().distancia5km"
       />
 
       <label for="distancia5km"> 5 km </label>
@@ -34,7 +39,7 @@
         id="distancia10km"
         type="checkbox"
         name="distancia10km"
-        [(ngModel)]="formData.distancia10km"
+        [(ngModel)]="formData().distancia10km"
       />
 
       <label for="distancia10km"> 10 km </label>
@@ -45,7 +50,7 @@
         id="distancia25km"
         type="checkbox"
         name="distancia25km"
-        [(ngModel)]="formData.distancia25km"
+        [(ngModel)]="formData().distancia25km"
       />
 
       <label for="distancia25km"> 25 km </label>

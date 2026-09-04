@@ -1,15 +1,19 @@
 <section>
   <table>
     <thead>
-      <th>Descrição</th>
-      <th>Data</th>
-      <th>Ações</th>
+      <tr>
+        <th>Descrição</th>
+        <th>Data</th>
+        <th>Ações</th>
+      </tr>
     </thead>
+
     <tbody>
       @for (corrida of corridas(); track corrida.id) {
         <tr>
           <td>{{ corrida.descricao }}</td>
           <td>{{ corrida.data }}</td>
+
           <td class="actions">
             <div class="action" (click)="updateCorrida(corrida.id)">
               <img src="/icons/edit.png" alt="Editar" />
@@ -22,7 +26,7 @@
         </tr>
       } @empty {
         <tr>
-          <td>Nenhuma corrida encontrada.</td>
+          <td colspan="3">Nenhuma corrida encontrada.</td>
         </tr>
       }
     </tbody>

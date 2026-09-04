@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
 import { InputText } from '../input-text/input-text';
@@ -18,15 +18,14 @@ export class FormCorrida {
 
   isEdit: boolean = false;
   errorDistance: boolean = false;
-
-  formData: Corrida = {
+  formData = signal<Corrida>({
     id: '',
     descricao: '',
     data: '',
     distancia5km: false,
     distancia10km: false,
     distancia25km: false,
-  };
+  });
 
   ngOnInit() {
     const idCorrida = this.route.snapshot.paramMap.get('id');
@@ -36,7 +35,7 @@ export class FormCorrida {
 
       this.corridaService.getCorridaById(idCorrida).subscribe({
         next: (data) => {
-          this.formData = { ...data };
+          this.formData.set(data);
         },
         error: (error) => {
           console.error('Erro ao buscar corrida:', error);
@@ -45,9 +44,11 @@ export class FormCorrida {
     }
   }
 
-  onSubmit(form: NgForm) {
+  onSubmit() {
     const isAnyDistanceSelected =
-      this.formData.distancia5km || this.formData.distancia10km || this.formData.distancia25km;
+      this.formData().distancia5km ||
+      this.formData().distancia10km ||
+      this.formData().distancia25km;
 
     if (!isAnyDistanceSelected) {
       this.errorDistance = true;
@@ -57,19 +58,18 @@ export class FormCorrida {
     this.errorDistance = false;
 
     if (this.isEdit) {
-      this.corridaService.updateCorrida(this.formData).subscribe({
+      this.corridaService.updateCorrida(this.formData()).subscribe({
         next: () => {
-          this.isEdit = false;
-          this.resetForm(form);
+          this.resetForm();
         },
         error: (error) => {
           console.error('Erro ao atualizar corrida:', error);
         },
       });
     } else {
-      this.corridaService.createCorrida(this.formData).subscribe({
+      this.corridaService.createCorrida(this.formData()).subscribe({
         next: () => {
-          this.resetForm(form);
+          this.resetForm();
         },
         error: (error) => {
           console.error('Erro ao cadastrar corrida:', error);
@@ -78,18 +78,16 @@ export class FormCorrida {
     }
   }
 
-  resetForm(form: NgForm) {
-    this.formData = {
+  resetForm() {
+    this.formData.set({
       id: '',
       descricao: '',
       data: '',
       distancia5km: false,
       distancia10km: false,
       distancia25km: false,
-    };
+    });
 
-    form.resetForm(this.formData);
-
-    this.errorDistance = false;
+    this.isEdit = false;
   }
 }

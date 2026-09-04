@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
 import { InputText } from '../input-text/input-text';
@@ -18,7 +18,7 @@ export class FormAtleta {
 
   isEdit: boolean = false;
 
-  formData: Atleta = {
+  formData = signal<Atleta>({
     id: '',
     nome: '',
     dataNascimento: '',
@@ -30,7 +30,7 @@ export class FormAtleta {
     bairro: '',
     cidade: '',
     uf: '',
-  };
+  });
 
   ngOnInit() {
     const idAtleta = this.route.snapshot.paramMap.get('id');
@@ -40,7 +40,7 @@ export class FormAtleta {
 
       this.atletaService.getAtletaById(idAtleta).subscribe({
         next: (data) => {
-          this.formData = { ...data };
+          this.formData.set(data);
         },
         error: (error) => {
           console.error('Erro ao buscar atleta:', error);
@@ -49,21 +49,20 @@ export class FormAtleta {
     }
   }
 
-  onSubmit(form: NgForm) {
+  onSubmit() {
     if (this.isEdit) {
-      this.atletaService.updateAtleta(this.formData).subscribe({
+      this.atletaService.updateAtleta(this.formData()).subscribe({
         next: () => {
-          this.isEdit = false;
-          this.resetForm(form);
+          this.resetForm();
         },
         error: (error) => {
           console.error('Erro ao atualizar atleta:', error);
         },
       });
     } else {
-      this.atletaService.createAtleta(this.formData).subscribe({
+      this.atletaService.createAtleta(this.formData()).subscribe({
         next: () => {
-          this.resetForm(form);
+          this.resetForm();
         },
         error: (error) => {
           console.error('Erro ao cadastrar atleta:', error);
@@ -72,8 +71,8 @@ export class FormAtleta {
     }
   }
 
-  resetForm(form: NgForm) {
-    this.formData = {
+  resetForm() {
+    this.formData.set({
       id: '',
       nome: '',
       dataNascimento: '',
@@ -85,8 +84,8 @@ export class FormAtleta {
       bairro: '',
       cidade: '',
       uf: '',
-    };
+    });
 
-    form.resetForm(this.formData);
+    this.isEdit = false;
   }
 }

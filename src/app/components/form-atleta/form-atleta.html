@@ -1,10 +1,10 @@
-<form #form="ngForm" ngNativeValidate (ngSubmit)="onSubmit(form)">
+<form ngNativeValidate (ngSubmit)="onSubmit()">
   <app-input-text
     id="nome"
     type="text"
     label="Nome"
     placeholder="Digite o nome completo"
-    [(value)]="formData.nome"
+    [(value)]="formData().nome"
     class="form-group"
     [required]="true"
   ></app-input-text>
@@ -15,7 +15,7 @@
       type="text"
       label="CPF"
       placeholder="000.000.000-00"
-      [(value)]="formData.cpf"
+      [(value)]="formData().cpf"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -23,7 +23,7 @@
     <div class="form-group">
       <label for="sexo">Sexo</label>
 
-      <select id="sexo" name="sexo" [(ngModel)]="formData.sexo" required>
+      <select id="sexo" name="sexo" [(ngModel)]="formData().sexo" required>
         <option value="" disabled>Selecione</option>
 
         <option value="M">Masculino</option>
@@ -36,7 +36,7 @@
       id="dataNascimento"
       type="date"
       label="Data de Nascimento"
-      [(value)]="formData.dataNascimento"
+      [(value)]="formData().dataNascimento"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -48,7 +48,7 @@
       type="text"
       label="CEP"
       placeholder="00000-000"
-      [(value)]="formData.cep"
+      [(value)]="formData().cep"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -58,7 +58,7 @@
       type="text"
       label="Logradouro"
       placeholder="Digite o logradouro"
-      [(value)]="formData.logradouro"
+      [(value)]="formData().logradouro"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -68,7 +68,7 @@
       type="text"
       label="Número"
       placeholder="Digite o número do endereço"
-      [(value)]="formData.numero"
+      [(value)]="formData().numero"
       class="form-group"
     ></app-input-text>
   </div>
@@ -79,7 +79,7 @@
       type="text"
       label="Bairro"
       placeholder="Digite o bairro"
-      [(value)]="formData.bairro"
+      [(value)]="formData().bairro"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -89,7 +89,7 @@
       type="text"
       label="Cidade"
       placeholder="Digite a cidade"
-      [(value)]="formData.cidade"
+      [(value)]="formData().cidade"
       class="form-group"
       [required]="true"
     ></app-input-text>
@@ -99,7 +99,7 @@
       type="text"
       label="UF"
       placeholder="Digite a UF"
-      [(value)]="formData.uf"
+      [(value)]="formData().uf"
       class="form-group"
       [required]="true"
     ></app-input-text>

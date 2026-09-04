@@ -7,10 +7,9 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class CorridaService {
-  http = inject(HttpClient);
-  API: string = 'http://localhost:3000';
+  private http = inject(HttpClient);
 
-  corridas = signal<Corrida[]>([]);
+  API: string = 'http://localhost:3000';
 
   getCorridas(): Observable<Corrida[]> {
     return this.http.get<Corrida[]>(`${this.API}/corrida`);
