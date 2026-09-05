@@ -1,7 +1,7 @@
 export interface Atleta {
   id?: string;
   nome: string;
-  dataNascimento: string;
+  data_nascimento: string;
   cpf: string;
   sexo: 'M' | 'F' | '';
   cep: string;

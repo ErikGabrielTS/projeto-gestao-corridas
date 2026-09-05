@@ -21,7 +21,7 @@ export class FormAtleta {
   formData = signal<Atleta>({
     id: '',
     nome: '',
-    dataNascimento: '',
+    data_nascimento: '',
     cpf: '',
     sexo: '',
     cep: '',
@@ -75,7 +75,7 @@ export class FormAtleta {
     this.formData.set({
       id: '',
       nome: '',
-      dataNascimento: '',
+      data_nascimento: '',
       cpf: '',
       sexo: '',
       cep: '',

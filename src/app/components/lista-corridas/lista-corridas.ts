@@ -27,7 +27,7 @@ export class ListaCorridas {
     });
   }
 
-  deleteCorrida(idCorrida: string | undefined) {
+  deleteCorrida(idCorrida: number | undefined) {
     if (!idCorrida) return;
 
     this.corridaService.deleteCorrida(idCorrida).subscribe({
@@ -40,7 +40,7 @@ export class ListaCorridas {
     });
   }
 
-  updateCorrida(idCorrida: string | undefined) {
+  updateCorrida(idCorrida: number | undefined) {
     if (!idCorrida) return;
 
     this.router.navigate(['/edita-corrida', idCorrida]);

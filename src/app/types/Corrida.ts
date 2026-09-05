@@ -1,8 +1,8 @@
 export interface Corrida {
-  id?: string;
+  id?: number;
   descricao: string;
   data: string;
-  distancia5km: boolean;
-  distancia10km: boolean;
-  distancia25km: boolean;
+  distancia_5km: boolean;
+  distancia_10km: boolean;
+  distancia_25km: boolean;
 }

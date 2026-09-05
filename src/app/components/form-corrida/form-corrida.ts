@@ -19,12 +19,12 @@ export class FormCorrida {
   isEdit: boolean = false;
   errorDistance: boolean = false;
   formData = signal<Corrida>({
-    id: '',
+    id: undefined,
     descricao: '',
     data: '',
-    distancia5km: false,
-    distancia10km: false,
-    distancia25km: false,
+    distancia_5km: false,
+    distancia_10km: false,
+    distancia_25km: false,
   });
 
   ngOnInit() {
@@ -46,9 +46,9 @@ export class FormCorrida {
 
   onSubmit() {
     const isAnyDistanceSelected =
-      this.formData().distancia5km ||
-      this.formData().distancia10km ||
-      this.formData().distancia25km;
+      this.formData().distancia_5km ||
+      this.formData().distancia_10km ||
+      this.formData().distancia_25km;
 
     if (!isAnyDistanceSelected) {
       this.errorDistance = true;
@@ -80,12 +80,12 @@ export class FormCorrida {
 
   resetForm() {
     this.formData.set({
-      id: '',
+      id: undefined,
       descricao: '',
       data: '',
-      distancia5km: false,
-      distancia10km: false,
-      distancia25km: false,
+      distancia_5km: false,
+      distancia_10km: false,
+      distancia_25km: false,
     });
 
     this.isEdit = false;
